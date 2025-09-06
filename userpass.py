@@ -1,2 +1,0 @@
-username = "b"
-password = "n"
