@@ -17,6 +17,12 @@ class SalaryEmployee(Employee):
     def showEmp(self):
         pass
 
+
+class BCILectures(SalaryEmploye):
+    def __init__(self, empID, empName, empSalary, subject):
+        super().__init__(empID, empName, empSalary)
+        self.subject = subject
+        
 class Lectures(SalaryEmployee):
     def __init__(self, empID, empName, empSalary, subject):
         super().__init__(empID, empName, empSalary)
@@ -26,6 +32,10 @@ class Lectures(SalaryEmployee):
         super().showEmp()
         print(f"Employee ID: {self.empID}, Name: {self.empName}, Salary: Rs.{self.empSalary}, Subject: {self.subject}")
 
+class BCIAdministrators(SalaryEmployee):
+    def __init__(self, empID, empName, empSalary):
+        super().__init__(empID, empName, empSalary)
+        
 class Administrators(SalaryEmployee):
     def __init__(self, empID, empName, empSalary):
         super().__init__(empID, empName, empSalary)
@@ -39,6 +49,11 @@ class CommisionBasedEmployee(Employee):
         super().__init__(empID, empName, empSalary)
         self.emp_commission = float(emp_commission)
 
+class BCIMarketing(CommisionBasedEmployee):
+    def __init__(self, empID, empName, empSalary, emp_commission):
+        super().__init__(empID, empName, empSalary, emp_commission)
+        self.emp_commission = float(emp_commission)
+        
 class Marketing(CommisionBasedEmployee):
     def __init__(self, empID, empName, empSalary, emp_commission):
         super().__init__(empID, empName, empSalary, emp_commission)
@@ -52,6 +67,10 @@ class PartTimeEmployee(Employee):
     def __init__(self, empID, empName, empSalary):
         super().__init__(empID, empName, empSalary)
 
+class BCICleaner(PartTimeEmployee):
+    def __init__(self, empID, empName, empSalary):
+        super().__init__(empID, empName, empSalary)
+        
 class Cleaner(PartTimeEmployee):
     def __init__(self, empID, empName, empSalary):
         super().__init__(empID, empName, empSalary)
