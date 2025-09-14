@@ -1,0 +1,67 @@
+{
+    "studentID": "bsit241013",
+    "studentName": "K Sithumini Anupama Grero",
+    "studentNIC": "981234567V",
+    "studentEmail": "k.sithu@example.com",
+    "studentContact": "0711234567",
+    "studentHometown": "Negombo",
+    "studentBio": "Enthusiastic IT student.",
+    "profilePicture": "profile_pic_bsit241013.jpg",
+    "enrolledCourses": {
+        "BSIT 12013": {
+            "courseID": "BSIT 12013",
+            "courseName": "Object-Oriented Programming",
+            "lecturer": "Dr. Akila",
+            "credits": 4,
+            "venue": "Lecture Hall A",
+            "time": "9:00 AM - 12:00 PM",
+            "exams": {
+                "Midterm Exam": {
+                    "date": "2025-10-15",
+                    "venue": "online"
+                }
+            },
+            "assignments": {
+                "Day 1 Assignment": {
+                    "deadline": "2025-07-20",
+                    "fileName": "day1_assignment.zip",
+                    "isSubmitted": false
+                }
+            },
+            "feedbackForms": [],
+            "pastPapers": [
+                "OOP-Past_Papers.zip"
+            ],
+            "modelPapers": [],
+            "lectureNotes": [
+                "OOP-Lecture 1.pdf"
+            ]
+        },
+        "BSIT 12043": {
+            "courseID": "BSIT 12043",
+            "courseName": "System Analysis & Design",
+            "lecturer": "Prof. Dias",
+            "credits": 3,
+            "venue": "Online",
+            "time": "1:00 PM - 3:00 PM",
+            "exams": {},
+            "assignments": {},
+            "feedbackForms": [],
+            "pastPapers": [],
+            "modelPapers": [],
+            "lectureNotes": []
+        }
+    },
+    "reminders": [
+        {
+            "reminderType": "Assignment Deadline",
+            "reminderDate": "2025-09-20 00:00:00",
+            "description": "Submit OOP assignment."
+        },
+        {
+            "reminderType": "Exam Date",
+            "reminderDate": "2025-10-15 00:00:00",
+            "description": "Midterm Exam for OOP."
+        }
+    ]
+}
