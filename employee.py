@@ -1,7 +1,5 @@
 from abc import ABC, abstractmethod
 
-# ====================== Abstract Base Class ======================
-
 class Employee(ABC):
     def __init__(self, empId, empName, empMail, emp_salary):
         self._empID = empId
@@ -20,9 +18,6 @@ class Employee(ABC):
     @abstractmethod
     def show_employee(self):
         pass
-
-
-# ====================== Core Employee Classes ======================
 
 class BCIEmployee(Employee):
     def __init__(self, empId, empName, empMail, emp_salary):
@@ -93,9 +88,6 @@ class PartTimeEmployee(BCIEmployee):
         print(f"Hourly Rate: {self._hourlyRate}")
         print(f"Total Salary: {self.calculate_salary()}")
 
-
-# ====================== Specific Employee Types ======================
-
 class Lecturer(SalaryEmployee):
     def __init__(self, empId, empName, empMail, emp_salary, empFaculty, empSubject):
         super().__init__(empId, empName, empMail, emp_salary)
@@ -153,10 +145,9 @@ class Lecturer(SalaryEmployee):
         print(f"Subject: {self._subject}")
         print(f"Tutorials: {', '.join(self._tutorials) if self._tutorials else 'None'}")
 
-
-class Administrator(SalaryEmployee, CommisionBasedEmployee):
+class Cordinator(SalaryEmployee):
     def __init__(self, empId, empName, empMail, emp_salary, commission):
-        SalaryEmployee.__init__(self, empId, empName, empMail, emp_salary)
+        super().__init__(empId, empName, empMail, emp_salary)
         self._commission = commission
 
     def calculate_salary(self):
@@ -211,13 +202,10 @@ class Security(PartTimeEmployee):
         super().show_employee()
         print(f"Shift: {self._shift}")
 
-
-# ====================== User Login System ======================
-
 users = {
-    "admin": "admin123",
-    "employee1": "password1",
+    "cordi001": "cordipass",
     "lib001": "libpass",
+    "clean001": "cleanpass",
     "sec001": "secpass",
     "lec001": "lecpass"
 }
@@ -229,7 +217,7 @@ def lecturer_menu(lecturer):
         print("2. Add Tutorial")
         print("3. Upload Exam")
         print("4. Upload Marks")
-        print("5. View Academic Progress")
+        print("5. View Academic Progress of Students")
         print("6. Logout")
 
         choice = input("Select an option: ")
@@ -278,14 +266,14 @@ def login():
 
     elif emp_type == "non-academic":
         print("Select your role:")
-        print("1. Administrator")
+        print("1. Cordinator")
         print("2. Librarian")
         print("3. Cleaner")
         print("4. Security")
         role = input("Enter the number (1-4): ").strip()
 
         role_map = {
-            "1": "Administrator",
+            "1": "Cordinator",
             "2": "Librarian",
             "3": "Cleaner",
             "4": "Security"
@@ -295,9 +283,22 @@ def login():
 
         if selected_role:
             emp_id = input(f"Enter {selected_role} Employee ID: ")
-            password = inpated_role == "Cleaner":
+            password = input("Enter Password: ")
+            if users.get(emp_id) == password:
+                print(f"Login successful. Welcome, {selected_role}!")
+
+                if selected_role == "Cordinator":
+                    admin = Cordinator(emp_id, "AdminUser", "admin@company.com", 9000, 500)
+                    admin.show_employee()
+
+                elif selected_role == "Librarian":
+                    librarian = Librarian(emp_id, "Linda", "linda@library.com", 6000, "Central Library")
+                    librarian.show_employee()
+
+                elif selected_role == "Cleaner":
                     cleaner = Cleaner(emp_id, "David", "david@clean.edu", 0, 30, 15)
                     cleaner.show_employee()
+
                 elif selected_role == "Security":
                     security = Security(emp_id, "Evan", "evan@security.com", 0, 40, 12, "Night")
                     security.show_employee()
@@ -305,11 +306,8 @@ def login():
                 print("Invalid credentials.")
         else:
             print("Invalid role selected.")
-
     else:
         print("Invalid employee type. Please enter 'Academic' or 'Non-Academic'.")
-
-# ====================== Start Program ======================
 
 if __name__ == "__main__":
     login()
